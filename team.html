@@ -135,6 +135,7 @@ const authorized=()=>!!session;
 const initialize=()=>rpc('verify');
 const loadData=()=>rpc('snapshot');
 const loadGantt=()=>rpc('gantt');
+const loadTeamCalendar=()=>rpc('teamCalendar');
 const createTask=payload=>rpc('createTask',{payload});
 const editTask=(task,fields)=>rpc('editTask',{taskId:task.id,fields});
 const addAssignees=(taskId,ids)=>rpc('addAssignees',{taskId,ids});
@@ -146,7 +147,7 @@ async function uploadFile(file,taskId,assignmentId=''){
  const base64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file);});
  return rpc('upload',{taskId,assignmentId,name:file.name,mimeType:file.type||'application/octet-stream',base64});
 }
-window.TECHNODA_SHEETS={setupReady,connect,restore,disconnect,role,profile,staffMember,isManager,authorized,initialize,loadData,loadGantt,createTask,editTask,addAssignees,updateAssignment,addUpdate,approve,uploadFile,makeId};
+window.TECHNODA_SHEETS={setupReady,connect,restore,disconnect,role,profile,staffMember,isManager,authorized,initialize,loadData,loadGantt,loadTeamCalendar,createTask,editTask,addAssignees,updateAssignment,addUpdate,approve,uploadFile,makeId};
 })();
 
 </script>
@@ -274,5 +275,6 @@ boot();
 setInterval(()=>{if(data.user&&data.connected&&!data.busy&&document.visibilityState==='visible'&&!root.querySelector('.task-extra'))refresh(false);},60000);
 })();
 </script>
+<script src="team-calendar-addon.js" defer></script>
 </body>
 </html>
